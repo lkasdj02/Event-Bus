@@ -1,26 +1,19 @@
-import eventbus.ConcreteBus;
-import eventbus.ConcreteSubscriber;
-import eventbus.EventType;
 import eventbus.IBus;
-import eventbus.ISubscriber;
+import eventbus.OrderPlacedEvent;
+import eventbus.OrderPlacedEventSubscriber;
+import eventbus.SimpleEventBus;
 
 public class App {
     public static void main(String[] args) throws Exception {
         // Inizializzazione dell'event bus 
-        IBus bus = new ConcreteBus();
-        
+        IBus bus = new SimpleEventBus();
 
         // Inizializzazione di un concrete subscriber 
-        ISubscriber s = new ConcreteSubscriber();
-        ISubscriber s1 = new ConcreteSubscriber();
-        ISubscriber s2 = new ConcreteSubscriber();
+        OrderPlacedEventSubscriber s = new OrderPlacedEventSubscriber();
         
         // Sottoscrizione di s all'event bus
-        bus.addSubscriber(s, EventType.EVENT_TYPE_A);
-        bus.addSubscriber(s1, EventType.EVENT_TYPE_A);
-        bus.addSubscriber(s2, EventType.EVENT_TYPE_B);
+        bus.subscribe(OrderPlacedEvent.class, s);
         
-        bus.publish(EventType.EVENT_TYPE_A, "A è avvenuto");
-        bus.publish(EventType.EVENT_TYPE_B, "B è avvenuto");
+        bus.publish(new OrderPlacedEvent("1", "user_24", 45));
     }
 }
