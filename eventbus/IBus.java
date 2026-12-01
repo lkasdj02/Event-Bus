@@ -1,7 +1,7 @@
 package eventbus;
 
 public interface IBus {
-    public void addSubscriber(ISubscriber subscriber, EventType eventType);
-    public void removeSubscriber(ISubscriber subscriber, EventType eventType);
-    public void publish(EventType eventType, String payload);
+    public <E extends IEvent> void subscribe(Class<E> eventType, IEventSubscriber<? super E> subscriber);
+    public <E extends IEvent> void unsubscribe(Class<E> eventType, IEventSubscriber<? super E> subscriber);
+    public void publish(IEvent e);
 }

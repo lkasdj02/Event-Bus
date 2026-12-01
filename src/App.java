@@ -1,31 +1,23 @@
-import eventbus.ConcreteBus;
-import eventbus.ConcretePublisher;
-import eventbus.ConcreteSubscriber;
-import eventbus.EventType;
 import eventbus.IBus;
-import eventbus.IPublisher;
-import eventbus.ISubscriber;
+import eventbus.IEventSubscriber;
+import eventbus.OrderPlacedEvent;
+import eventbus.OrderPlacedEventSubscriber;
+import eventbus.SimpleEventBus;
 
 public class App {
     public static void main(String[] args) throws Exception {
         // Inizializzazione dell'event bus 
-        IBus bus = new ConcreteBus();
-        
-        // Inizializzazione di un concrete publisher        
-        IPublisher p = new ConcretePublisher();
+        IBus bus = new SimpleEventBus();
 
         // Inizializzazione di un concrete subscriber 
-        ISubscriber s = new ConcreteSubscriber();
-        ISubscriber s1 = new ConcreteSubscriber();
-        ISubscriber s2 = new ConcreteSubscriber();
-        
+        IEventSubscriber<OrderPlacedEvent> s = new OrderPlacedEventSubscriber();
+        IEventSubscriber<OrderPlacedEvent> s1 = new OrderPlacedEventSubscriber();
+
         // Sottoscrizione di s all'event bus
-        bus.addSubscriber(s, EventType.EVENT_TYPE_A);
-        bus.addSubscriber(s1, EventType.EVENT_TYPE_A);
-        bus.addSubscriber(s2, EventType.EVENT_TYPE_B);
+        bus.subscribe(OrderPlacedEvent.class, s);
+        bus.subscribe(OrderPlacedEvent.class, s1);
         
-        // pubblicazione dell'evento da parte del publisher p
-        p.publish(bus, EventType.EVENT_TYPE_A, "A è avvenuto");
-        p.publish(bus, EventType.EVENT_TYPE_B, "notifica mandata dal publisher");
+        bus.publish(new OrderPlacedEvent("1", "user_24", 45));
+        bus.publish(new OrderPlacedEvent("1", "user_24", 45));
     }
 }
